@@ -24,8 +24,7 @@ Download videos directly from the iOS Share Sheet or Clipboard using `yt-dlp` in
 * **iOS-friendly MP4 output:** Embeds metadata, thumbnails, and English subtitles with `-movflags +faststart` for instant previews in Messages, WhatsApp, and Discord.
 
 ### Downloads
-* **iCloud Shortcut Link:** [Download Media Shortcut](YOUR_ICLOUD_SHORTCUT_LINK_HERE)
-* **Local Shortcut File:** [`shortcuts/Download-Media.shortcut`](./shortcuts/Download-Media.shortcut)
+* **Local Shortcut File:** [`Download Media (Shared).shortcut`](./Download%20Media%20(Shared).shortcut)
 
 ### Prerequisites
 1. Install full **[a-Shell](https://apps.apple.com/app/a-shell/id1473805438)** from the App Store (**do not** use *a-Shell mini*, as it omits `ffmpeg`).
