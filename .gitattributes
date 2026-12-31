@@ -1,0 +1,6 @@
+# Keep scripts usable in a-Shell after a Windows checkout.
+MediaOne/** text eol=lf
+MediaPlus/** text eol=lf
+
+# Preserve the exported Apple shortcuts byte for byte.
+*.shortcut binary
