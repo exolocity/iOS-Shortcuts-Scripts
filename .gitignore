@@ -1,0 +1,21 @@
+# Local downloads, job receipts, original links and logs
+/MediaOne/Downloads/
+/MediaPlus/Downloads/
+/MediaPlus/Files/
+/MediaPlus/Work/
+
+# a-Shell installation and local configuration
+/bin/
+.profile
+.DS_Store
+__pycache__/
+*.py[cod]
+*.log
+*.part
+*.ytdl
+cookies.txt
+
+# Skip Files app archive metadata and the raw phone backup.
+__MACOSX/
+._*
+/Archive.zip

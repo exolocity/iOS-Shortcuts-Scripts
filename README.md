@@ -8,7 +8,22 @@ A personal collection of iOS Shortcuts, helper scripts, and terminal setups for 
 
 | Project | Description | Requirements |
 | :--- | :--- | :--- |
+| [Download Media+](./docs/Download-Media.md#download-media-plus) | Save supported photos and videos from one post, then share the results together. | [MediaPlus](./MediaPlus/), a-Shell, yt-dlp, Shortcuts |
+| [Download Media](./docs/Download-Media.md#download-media) | Save and share a single MP4. | [MediaOne](./MediaOne/), a-Shell, yt-dlp, Shortcuts |
 | [YT-DLP iOS Setup (a-Shell)](#yt-dlp-ios-setup-via-a-shell) | Download videos from the iOS Share Sheet or Clipboard, save to Photos, and auto-clean local files. | [a-Shell](https://apps.apple.com/app/a-shell/id1473805438), Apple Shortcuts |
+
+### Current media shortcuts
+
+[Set up a-Shell and install the scripts](./docs/Download-Media.md) before running a shortcut. You can install either version or both. They share one `yt-dlp` installation.
+
+| Shortcut | Install from iCloud | Apple shortcut file | a-Shell folder | Photos album |
+| --- | --- | --- | --- | --- |
+| **Download Media+** | [Add Download Media+](https://www.icloud.com/shortcuts/91f76940e7c2478780ddfc6ad993c6f5) | [Download Media+.shortcut](./Shortcuts/Download%20Media%2B.shortcut) | [MediaPlus](./MediaPlus/) | `Download Media+` |
+| **Download Media** | [Add Download Media](https://www.icloud.com/shortcuts/a4c01c1d7d0047dfa72473f9d1b63fbc) | [Download Media.shortcut](./Shortcuts/Download%20Media.shortcut) | [MediaOne](./MediaOne/) | `YouTube-DLP` |
+
+After import, open the shortcut in the editor. In **Get File from Folder**, select the matching folder under **On My iPhone → a-Shell**. In **Save to Photo Album**, choose the destination album.
+
+The **YT-DLP iOS Setup** below and its original `.shortcut` file belong to the earlier `bin/media.sh` workflow. Keep that setup separate from MediaOne and MediaPlus.
 
 ---
 
