@@ -10,7 +10,7 @@ A personal collection of iOS Shortcuts, helper scripts, and terminal setups for 
 | :--- | :--- | :--- |
 | [Download Media+](./docs/Download-Media.md#download-media-plus) | Save supported photos and videos from one post, then share the results together. | [MediaPlus](./MediaPlus/), a-Shell, yt-dlp, Shortcuts |
 | [Download Media](./docs/Download-Media.md#download-media) | Save and share a single MP4. | [MediaOne](./MediaOne/), a-Shell, yt-dlp, Shortcuts |
-| [YT-DLP iOS Setup (a-Shell)](#yt-dlp-ios-setup-via-a-shell) | Download videos from the iOS Share Sheet or Clipboard, save to Photos, and auto-clean local files. | [a-Shell](https://apps.apple.com/app/a-shell/id1473805438), Apple Shortcuts |
+| [YT-DLP iOS Setup (a-Shell)](#yt-dlp-ios-setup-via-a-shell) | **Deprecated.** This shortcut likely no longer works. | [Choose a current shortcut](#feature-comparison) |
 
 ### Current media shortcuts
 
@@ -23,11 +23,35 @@ A personal collection of iOS Shortcuts, helper scripts, and terminal setups for 
 
 After import, open the shortcut in the editor. In **Get File from Folder**, select the matching folder under **On My iPhone → a-Shell**. In **Save to Photo Album**, choose the destination album.
 
-The **YT-DLP iOS Setup** below and its original `.shortcut` file belong to the earlier `bin/media.sh` workflow. Keep that setup separate from MediaOne and MediaPlus.
+### Feature comparison
+
+Choose **Download Media** for one MP4. Choose **Download Media+** for photo posts, multiple attachments or standalone audio. Both process the first URL you share.
+
+| Feature | Download Media | Download Media+ |
+| --- | --- | --- |
+| YouTube videos and Shorts | ✅ | ✅ |
+| X (Twitter) videos | ✅ | ✅ |
+| Instagram videos | ✅ | ✅ |
+| Photo downloads | ❌ | ✅ Supported posts and direct image links |
+| Multiple attachments | ❌ | ✅ Up to 40 items per supported post |
+| Standalone audio | ❌ | ✅ Saved in Files |
+| Automatic saving to Photos | ✅ MP4 video | ✅ Compatible photos and videos |
+| Automatic cleanup | ✅ After a confirmed Photos save | ✅ After each confirmed Photos save |
+| Share Sheet | ✅ One saved video | ✅ All results together |
+| Forced MP4 remuxing | ✅ When needed | ❌ Requests MP4 for merged streams only |
+| Script complexity | Lower · single video | Higher · photo plugins and per-item processing |
+
+Both shortcuts use the same YouTube runtime checks. Availability depends on the site and the formats it offers. Download Media+ leaves standalone audio and other files that skip Photos in `MediaPlus/Files/`.
 
 ---
 
 ## YT-DLP iOS Setup (via a-Shell)
+
+> [!WARNING]
+> **Deprecated.** The old `bin/media.sh` setup and `Download Media (Shared).shortcut` likely no longer work. Use [Download Media or Download Media+](#current-media-shortcuts) for new installations. Both have [updated setup instructions](./docs/Download-Media.md).
+
+<details>
+<summary>Archived shortcut and setup instructions</summary>
 
 Download videos directly from the iOS Share Sheet or Clipboard using `yt-dlp` inside **a-Shell**, automatically save them to a dedicated Apple Photos album, copy/share the output, and delete the temporary `.mp4` from local storage.
 
@@ -44,7 +68,7 @@ Download videos directly from the iOS Share Sheet or Clipboard using `yt-dlp` in
 ### Prerequisites
 1. Install full **[a-Shell](https://apps.apple.com/app/a-shell/id1473805438)** from the App Store (**do not** use *a-Shell mini*, as it omits `ffmpeg`).
 2. Create an album named **`YouTube-DLP`** in Apple Photos.
-3. Install the **Download Media** shortcut using the iCloud link or `.shortcut` file above.
+3. The legacy setup used the archived `Download Media (Shared).shortcut` file linked above.
 
 ### a-Shell Setup (Fresh Install)
 
@@ -82,6 +106,8 @@ sh ~/Documents/bin/media.sh update
 ### Shortcut Notes
 * On both a-Shell **Execute Command** actions (`media.sh dl` and `media.sh clean`), ensure **Open the app to execute the commands?** is set to **yes** so iOS does not time out downloads or block file cleanup in extension mode.
 * On first run, iOS will prompt for permissions to access **a-Shell**, **Photos**, and **Shortcuts**—select **Always Allow**.
+
+</details>
 
 ---
 

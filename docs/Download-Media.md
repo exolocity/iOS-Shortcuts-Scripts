@@ -7,11 +7,32 @@ Use the iPhone Share Sheet or copy a link and run the shortcut. Each shortcut re
 | **Download Media+** | [Add Download Media+](https://www.icloud.com/shortcuts/91f76940e7c2478780ddfc6ad993c6f5) | [Download Media+.shortcut](../Shortcuts/Download%20Media%2B.shortcut) | [MediaPlus](../MediaPlus/) | `Download Media+` |
 | **Download Media** | [Add Download Media](https://www.icloud.com/shortcuts/a4c01c1d7d0047dfa72473f9d1b63fbc) | [Download Media.shortcut](../Shortcuts/Download%20Media.shortcut) | [MediaOne](../MediaOne/) | `YouTube-DLP` |
 
-**Download Media+** handles one video or up to 40 attachments on supported posts. It opens one Share Sheet for the results. **Download Media** handles one MP4. Both read only the first shared URL.
+> [!WARNING]
+> **YT-DLP iOS Setup (a-Shell) is deprecated.** The older `Download Media (Shared).shortcut` and its `bin/media.sh` setup likely no longer work. **Download Media** and **Download Media+** in the table above are the current versions.
 
-Choose either version or install both. Each one needs the matching a-Shell folder and an Apple shortcut. The earlier `Download Media (Shared).shortcut` in the repository is for the separate `bin/media.sh` setup.
+## Feature comparison
+
+Choose **Download Media** for one MP4. Choose **Download Media+** for photo posts, multiple attachments or standalone audio. Both process the first URL you share.
+
+| Feature | Download Media | Download Media+ |
+| --- | --- | --- |
+| YouTube videos and Shorts | ✅ | ✅ |
+| X (Twitter) videos | ✅ | ✅ |
+| Instagram videos | ✅ | ✅ |
+| Photo downloads | ❌ | ✅ Supported posts and direct image links |
+| Multiple attachments | ❌ | ✅ Up to 40 items per supported post |
+| Standalone audio | ❌ | ✅ Saved in Files |
+| Automatic saving to Photos | ✅ MP4 video | ✅ Compatible photos and videos |
+| Automatic cleanup | ✅ After a confirmed Photos save | ✅ After each confirmed Photos save |
+| Share Sheet | ✅ One saved video | ✅ All results together |
+| Forced MP4 remuxing | ✅ When needed | ❌ Requests MP4 for merged streams only |
+| Script complexity | Lower · single video | Higher · photo plugins and per-item processing |
+
+Both shortcuts use the same YouTube runtime checks. Availability depends on the site and the formats it offers. Download Media+ leaves standalone audio and other files that skip Photos in `MediaPlus/Files/`.
 
 ## Install in a-Shell
+
+You can install either version or both. Each shortcut needs its matching folder. They share one `yt-dlp` installation.
 
 1. Install the full [a-Shell app](https://apps.apple.com/app/a-shell/id1473805438). Open it once. In Photos, create the album you want to use or pick an existing one.
 2. In a-Shell, check the shared tools. If all three work, keep the existing installation.
@@ -50,7 +71,7 @@ Choose either version or install both. Each one needs the matching a-Shell folde
 
 ## Import on iPhone
 
-1. Open the iCloud link in the table and tap **Add Shortcut**. Alternatively, open the matching file from the `Shortcuts` folder of the unzipped project. Pick one import method per shortcut.
+1. Open the iCloud link [at the top of this guide](#download-media-and-download-media) and tap **Add Shortcut**. Alternatively, open the matching file from the `Shortcuts` folder of the unzipped project. Pick one import method per shortcut.
 2. Open the shortcut in the editor. In **Get File from Folder**, tap the folder field and select **On My iPhone → a-Shell → MediaPlus** or **MediaOne**. The included folder references came from another device. Keep the existing path variable.
 3. In **Save to Photo Album**, select your local album. The names in the table are the defaults. Turn on **Show in Share Sheet** in the shortcut details if needed.
 4. Share a short test link and grant the folder and Photos permissions you want. See [Verify and recover](#verify-and-recover) below. If a shortcut works, skip the manual instructions.
