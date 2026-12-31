@@ -23,6 +23,14 @@ A personal collection of iOS Shortcuts, helper scripts, and terminal setups for 
 
 After import, open the shortcut in the editor. In **Get File from Folder**, select the matching folder under **On My iPhone → a-Shell**. In **Save to Photo Album**, choose the destination album.
 
+### Why I built two versions
+
+I wanted to save a clip from the Share Sheet as quickly as possible. I was picking the same format and destination every time, so I made those decisions once in the shortcut.
+
+I kept **Download Media** lean. It takes one link, downloads one MP4, saves it to my Photos album and opens the Share Sheet. Once Photos confirms the save, the shortcut cleans up the temporary copy.
+
+I built **Download Media+** for posts like an Instagram carousel with photos and a video. I wanted to share the post once, save the compatible items to Photos and get everything back in one Share Sheet. Keeping that extra work in Plus lets me keep the single-video version simple.
+
 ### Feature comparison
 
 Choose **Download Media** for one MP4. Choose **Download Media+** for photo posts, multiple attachments or standalone audio. Both process the first URL you share.

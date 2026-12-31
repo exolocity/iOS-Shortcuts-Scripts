@@ -10,6 +10,10 @@ Use the iPhone Share Sheet or copy a link and run the shortcut. Each shortcut re
 > [!WARNING]
 > **YT-DLP iOS Setup (a-Shell) is deprecated.** The older `Download Media (Shared).shortcut` and its `bin/media.sh` setup likely no longer work. **Download Media** and **Download Media+** in the table above are the current versions.
 
+## Why two versions?
+
+I wanted both shortcuts to be fast and fuss-free, so neither asks me to pick a site, format or destination on each run. I use **Download Media** when I want one MP4. It skips the gallery plugins and processes just one video. I made **Download Media+** for mixed posts and audio, so I can still start with a single tap and share the results together.
+
 ## Feature comparison
 
 Choose **Download Media** for one MP4. Choose **Download Media+** for photo posts, multiple attachments or standalone audio. Both process the first URL you share.
